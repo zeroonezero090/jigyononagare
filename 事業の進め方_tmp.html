@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>事業の進め方.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="font-color%22green%22%E4%BA%8B%E6%A5%AD%E3%81%AE%E9%80%B2%E3%82%81%E6%96%B9font"><font color="green">事業の進め方</font></h1>
+<h2 id="1%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%A7%E7%AB%8B%E6%A1%88%E6%A6%82%E6%8B%AC%E7%9A%84%E3%81%AB">1.委員会で立案（概括的に）</h2>
+<p>たたき台を作成する</p>
+<ul>
+<li>目的設定
+<ul>
+<li>コンセプト</li>
+<li>事業目的の軸</li>
+</ul>
+</li>
+<li>基本計画
+<ul>
+<li>日程、場所、予算</li>
+</ul>
+</li>
+</ul>
+<h2 id="2-%E5%B8%B8%E4%BB%BB%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%B8%E8%A8%88%E7%94%BB%E6%9B%B8%E3%82%92%E6%8F%90%E5%87%BA%E5%8D%94%E8%AD%B0">2. 常任委員会へ計画書を提出（協議）</h2>
+<p>常任委員から上程した計画書を元に意見をもらう</p>
+<ul>
+<li>注意事項の確認
+<ul>
+<li>商工会青年部の目的、理念に沿う内容か</li>
+</ul>
+</li>
+<li>スケジュール等の確認
+<ul>
+<li>他の事業と開催時期が被らないか</li>
+</ul>
+</li>
+</ul>
+<h2 id="3-%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%A7%E5%85%B7%E4%BD%93%E7%9A%84%E3%81%AA%E8%A9%B1%E3%81%97%E5%90%88%E3%81%84%E4%BC%81%E7%94%BB">3. 委員会で具体的な話し合い（企画）</h2>
+<p>常任での意見を元に計画の修正、具体化</p>
+<ul>
+<li>
+<p>組織体系の構築</p>
+<ul>
+<li>役割分担</li>
+</ul>
+</li>
+<li>
+<p>協力者との打ち合わせ</p>
+<ul>
+<li>内容、場所、プログラム（タイムスケジュール）</li>
+</ul>
+</li>
+<li>
+<p>広報活動</p>
+<ul>
+<li>SNS、ウェブサイト、ポスター等</li>
+</ul>
+</li>
+<li>
+<p>予算案の見直し、再検討</p>
+<ul>
+<li>見積書</li>
+<li>協賛金、補助金等</li>
+</ul>
+</li>
+<li>
+<p>備品リスト作成</p>
+<ul>
+<li>事務局に相談等<br>
+<br></li>
+</ul>
+<p><font color="red">※企画課程の周知、連絡は委員会内で密に取り合う</font><br>
+<font color="red">※委員長を筆頭に、分担し合い計画を立てる</font></p>
+</li>
+</ul>
+<h2 id="4-%E5%B8%B8%E4%BB%BB%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%B8%E8%A8%88%E7%94%BB%E6%9B%B8%E3%82%92%E6%8F%90%E5%87%BA%E5%AF%A9%E8%AD%B0">4. 常任委員会へ計画書を提出（審議）</h2>
+<p>承認を得て、計画が実行に移せるかどうか</p>
+<ul>
+<li>企画検討した計画が事業目的に沿うか</li>
+<li>資料等に不備はないか
+<ul>
+<li>案内や趣意書等</li>
+</ul>
+</li>
+<li>予算が正しく使用されるか</li>
+</ul>
+<h2 id="5-%E6%9C%88%E4%BE%8B%E4%BC%9A%E5%91%A8%E7%9F%A5">5. 月例会（周知）</h2>
+<p>参加、協力の呼びかけ</p>
+<ul>
+<li>実施日時、場所の周知
+<ul>
+<li>電話連絡、LINE等の活用</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-%E4%BA%8B%E6%A5%AD%E5%AE%9F%E6%96%BD">6. 事業実施</h2>
+<ul>
+<li>組織体系を元に役割、人員を配置</li>
+<li>計画に沿って事業を開催</li>
+</ul>
+<h2 id="7-%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%A7%E6%8C%AF%E3%82%8A%E8%BF%94%E3%82%8A">7. 委員会で振り返り</h2>
+<p>事業効果を振り返り</p>
+<ul>
+<li>良かったこと、改善点</li>
+<li>予算の生産
+<ul>
+<li>領収書</li>
+</ul>
+</li>
+<li>関係者への報告、お礼</li>
+<li>事業報告書の作成</li>
+</ul>
+<h2 id="8-%E5%B8%B8%E4%BB%BB%E5%A7%94%E5%93%A1%E4%BC%9A%E3%81%B8%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%82%92%E6%8F%90%E5%87%BA%E5%AF%A9%E8%AD%B0">8. 常任委員会へ事業報告書を提出（審議）</h2>
+<ul>
+<li>収支予算の確認</li>
+<li>振り返りの確認</li>
+</ul>
+<h2 id="9%E6%9C%88%E4%BE%8B%E4%BC%9A%E3%81%A7%E4%BA%8B%E6%A5%AD%E5%A0%B1%E5%91%8A">9.月例会で事業報告</h2>
+<p>部員から事業総括をもらう</p>
+
+</body>
+</html>
